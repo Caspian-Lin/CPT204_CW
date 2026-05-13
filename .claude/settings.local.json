@@ -1,0 +1,7 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(javac -d out src/inspection/model/*.java src/inspection/util/*.java src/inspection/algorithm/*.java src/inspection/data/*.java src/inspection/Main.java)"
+    ]
+  }
+}
