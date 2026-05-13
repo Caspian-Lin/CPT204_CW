@@ -15,6 +15,9 @@ public class QuickSort implements Sorter {
 
     @Override
     public void sort(Location[] data) {
+        if (data == null || data.length <= 1) {
+            return;
+        }
         quickSort(data, 0, data.length - 1);
     }
 

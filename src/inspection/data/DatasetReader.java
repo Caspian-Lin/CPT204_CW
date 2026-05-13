@@ -30,8 +30,7 @@ public class DatasetReader {
             }
             scanner.close();
         } catch (Exception e) {
-            System.out.println("Error reading file: " + filePath);
-            e.printStackTrace();
+            throw new DataLoadException("Cannot read dataset file: " + filePath, e);
         }
         return list.toArray(new Location[0]);
     }

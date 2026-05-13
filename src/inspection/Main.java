@@ -80,7 +80,7 @@ public class Main {
                 );
 
                 timingResults[d][s] = avgNanos;
-                System.out.printf(" %-20d", avgNanos);
+                System.out.printf(" %-20d ns", avgNanos);
             }
             System.out.println();
         }

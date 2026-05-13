@@ -370,6 +370,16 @@ for (int s = 0; s < 3; s++) {
 | `GraphBuilder.buildGraph()` | 将"CSV → 邻接表"的转换过程抽象为单一方法，隐藏了文件解析、无向边重复添加等细节 |
 | `DatasetReader.readDataset()` | 将"CSV → Location 数组"的转换抽象为单一方法，隐藏了 Scanner 使用、header 跳过、字符串解析等细节 |
 
+### 5.5 SOLID 原则分析
+
+| 原则 | 体现 |
+|---|---|
+| **单一职责（SRP）** | `DatasetReader` 只负责 CSV 解析，`Timer` 只负责计时，`Dijkstra` 只负责最短路径计算。每个类职责单一 |
+| **开闭原则（OCP）** | 新增排序算法只需创建类 `implements Sorter`，无需修改 `Main.java` 中的排序循环 |
+| **里氏替换（LSP）** | `BubbleSort` / `QuickSort` / `MergeSort` 均可替换 `Sorter` 使用，行为一致 |
+| **接口隔离（ISP）** | `Sorter` 接口只有两个方法（`sort`、`getName`），职责聚焦，不会强迫实现不需要的方法 |
+| **依赖倒置（DIP）** | 算法层依赖 `Sorter` 接口而非具体实现，`Main` 依赖抽象接口而非具体排序类 |
+
 ---
 
 ## 6. 数据流全链路追踪

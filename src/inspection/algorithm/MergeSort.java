@@ -11,7 +11,7 @@ public class MergeSort implements Sorter {
 
     @Override
     public void sort(Location[] data) {
-        if (data.length <= 1) {
+        if (data == null || data.length <= 1) {
             return;
         }
         Location[] aux = new Location[data.length];

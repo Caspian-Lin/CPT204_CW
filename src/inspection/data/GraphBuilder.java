@@ -45,8 +45,7 @@ public class GraphBuilder {
             }
             scanner.close();
         } catch (Exception e) {
-            System.out.println("Error reading file: " + filePath);
-            e.printStackTrace();
+            throw new DataLoadException("Cannot read graph file: " + filePath, e);
         }
         return graph;
     }

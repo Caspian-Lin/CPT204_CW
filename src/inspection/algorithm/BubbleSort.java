@@ -11,6 +11,9 @@ public class BubbleSort implements Sorter {
 
     @Override
     public void sort(Location[] data) {
+        if (data == null || data.length <= 1) {
+            return;
+        }
         int n = data.length;
         boolean swapped;
         for (int i = 0; i < n - 1; i++) {
